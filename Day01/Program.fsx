@@ -2,9 +2,9 @@ open System.IO
 
 let solve lines sorter =
     lines
-    |> Seq.map (fun line -> int line)
+    |> Seq.map int
     |> Seq.countBy id
-    |> sorter (fun tuple -> snd tuple)
+    |> sorter snd
     |> Seq.take 3
     |> Seq.map fst
     |> Seq.reduce (*)
